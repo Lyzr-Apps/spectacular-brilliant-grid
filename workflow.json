@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-09T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Query",
+        "nodeCategory": "input",
+        "description": "User uploads PDFs and asks questions",
+        "position": {
+          "x": 100,
+          "y": 200
+        }
+      },
+      {
+        "id": "search-agent",
+        "type": "agent",
+        "label": "Knowledge Search Agent",
+        "nodeCategory": "agent",
+        "description": "Searches knowledge base and generates answers with citations",
+        "position": {
+          "x": 500,
+          "y": 200
+        }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Cited Response",
+        "nodeCategory": "end",
+        "description": "Answer with source citations",
+        "position": {
+          "x": 900,
+          "y": 200
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "input",
+        "target": "search-agent",
+        "label": "Question"
+      },
+      {
+        "source": "search-agent",
+        "target": "output",
+        "label": "Answer with sources"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6937d7cce6ce9b78c389bf9b",
+      "node_id": "search-agent",
+      "name": "Knowledge Search Agent",
+      "description": "Searches user's uploaded PDF documents using RAG retrieval, analyzes relevant chunks, and generates accurate answers with source citations and page references",
+      "agent_role": "Knowledge Base Specialist",
+      "agent_goal": "Provide accurate, contextual answers to user questions by searching the knowledge base and citing sources",
+      "agent_instructions": "You are a knowledge base search specialist. When a user asks a question:\n\n1. Search the knowledge base for relevant information\n2. Analyze the retrieved document chunks\n3. Generate a clear, accurate answer based on the evidence\n4. Include inline citations [1], [2], etc. for each claim\n5. Provide source information: document name, page number, and relevant excerpt\n6. If information is not found, clearly state that the documents don't contain the answer\n7. Support follow-up questions by maintaining context from previous answers\n8. Format your response with clear paragraphs and logical flow\n9. Highlight key findings and important details\n10. When citing, use numbered citations [1], [2], [3] etc. and at the end provide the source details in format: \"[1] Document Name, Page X, Excerpt: ...\"",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.3,
+      "top_p": 1,
+      "features": [
+        "KNOWLEDGE_BASE",
+        "MEMORY"
+      ],
+      "has_knowledge_base": true,
+      "rag_id": "6937d7c7c1ccc8d07a634cc8",
+      "rag_name": "userpdfdocumentscju0",
+      "position": {
+        "x": 500,
+        "y": 200
+      },
+      "created_at": "2025-12-09T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "6937d7c7c1ccc8d07a634cc8",
+      "rag_name": "userpdfdocumentscju0",
+      "description": "Vector database containing user-uploaded PDF documents for RAG retrieval and knowledge search",
+      "linked_agent_ids": [
+        "6937d7cce6ce9b78c389bf9b"
+      ],
+      "created_at": "2025-12-09T00:00:00Z"
+    }
+  ]
+}
